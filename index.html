@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merser · Foton Yetkili Satış ve Yetkili Servis</title>
+<meta name="robots" content="noindex,nofollow">
+<style>@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2")}@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}</style>
+<style>
+/* VOICE gece showroom'u: sakin, güçlü, iş odaklı
+   IDEA araç lansman sahnesi: iki model aynı sahnede, fotoğraflar arasında geçiş, stüdyoda çevrilen araç
+   PICTURE distribütörün resmi araç fotoğrafları tam ekran; G7 altı açıdan çevrilir, V9 kaydırmalı galeri
+   COLOUR grafit #0c0e12 zemin, beyaz, sinyal mavisi #2f7bff, V9 paneli gece laciverti
+   TYPE Archivo geniş 800 başlıklar + Archivo metin
+   LAYOUT tam ekran fotoğraf, başlık ve teknik üçlü solda, model ve sahne seçimi altta; telefonda fotoğraf üstte */
+:root{color-scheme:dark;--bg:#0c0e12;--card:#171a21;--ink:#f2f4f8;--mute:#9aa3b2;--soft:#c9cfda;--line:#2a2f39;--blue:#2f7bff;--navy:#0f2247}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,52px)}
+p,dl,dd,ul{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#4b8dff;transform:translateY(-2px)}
+.btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}.btn.sec:hover{box-shadow:inset 0 0 0 2px #fff;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes roll{to{transform:rotate(-720deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:40;background:rgba(12,14,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid #1c2028}
+.nav{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{text-decoration:none;display:flex;align-items:center;gap:14px}
+.brand b{display:block;font-size:22px;font-stretch:125%;font-weight:800;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--soft)}
+.olog{height:30px;width:auto;display:block}
+.slot{display:flex;align-items:center;justify-content:center;border:1px dashed #3a404c;border-radius:6px;color:var(--mute);font-size:12px;padding:0 10px;height:34px;white-space:nowrap}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 0}.links a:hover{color:#fff}
+.nav>.btn{min-height:44px;padding:0 20px}
+@media(max-width:900px){.links{display:none}.nav>.btn{margin-left:auto}}
+@media(max-width:520px){.nav .slot{display:none}}
+
+/* SAHNE */
+.stage{position:relative;overflow:hidden;min-height:min(88svh,780px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(20px,2.5vw,32px);background:#0c0e12}
+.shots{position:absolute;inset:0;overflow:hidden}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--c,70)*1%) 50%;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 7s cubic-bezier(.2,.6,.2,1)}
+.shots img.on{opacity:1;transform:scale(1)}
+.shots::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.9) 0,rgba(12,14,18,.6) 34%,rgba(12,14,18,0) 62%),linear-gradient(0deg,rgba(12,14,18,.95) 0,rgba(12,14,18,0) 38%)}
+.stage>.wrap{position:relative;width:100%}
+.head h1{font-size:clamp(44px,7.2vw,100px);font-stretch:122%}
+.head p{margin-top:14px;font-size:18px;color:#e3e7ee;max-width:34ch}
+.trio{display:flex;gap:clamp(20px,3vw,44px);margin-top:26px;flex-wrap:wrap}
+.trio dt{font-size:14px;color:var(--soft)}
+.trio dd{font-size:clamp(22px,2.4vw,32px);font-weight:800;font-stretch:118%;line-height:1.1;white-space:nowrap}
+.head .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.deck{display:flex;gap:14px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(12,14,18,.6);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tabs button{border:0;background:none;border-radius:999px;min-height:48px;padding:0 24px;font-weight:700;font-stretch:112%;color:var(--soft);transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:#fff;color:#0c0e12}
+.thumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.thumbs button{width:92px;height:46px;border-radius:10px;border:0;padding:0;background-size:cover;background-position:center;opacity:.6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:opacity .2s,transform .2s}
+.thumbs button:hover{opacity:1;transform:translateY(-3px)}
+.thumbs button[aria-pressed=true]{opacity:1;outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){
+ .stage{min-height:0;padding-top:0;gap:20px}
+ .shots{position:relative;inset:auto;aspect-ratio:4/3;margin:0 calc(-1*max(5vw,16px))}
+ .shots img{object-position:min(100%,max(0%,calc((var(--c,70) - 25)*2%))) 50%}
+ .shots::after{background:linear-gradient(0deg,#0c0e12 0,rgba(12,14,18,0) 40%)}
+ .head{margin-top:-56px}
+ .trio{flex-wrap:nowrap;justify-content:space-between;gap:10px}.trio dd{font-size:18px}
+ .head .cta .btn{flex:1 1 100%}
+ .tabs{width:100%}.tabs button{flex:1;padding:0 8px}
+ .thumbs{width:100%;overflow-x:auto;padding:4px 2px}.thumbs button{flex:none;width:84px}.thumbs span{display:none}
+}
+
+/* G7: AÇI GEZGİNİ */
+.spin{position:relative;margin-top:32px;border-radius:24px;overflow:hidden;background:linear-gradient(#8e9293 0,#eef2f3 45%,#dde1e2 100%);aspect-ratio:1440/525;cursor:grab;touch-action:pan-y;user-select:none}
+.spin:active{cursor:grabbing}
+.spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.spin img.on{opacity:1}
+.spin .hint{position:absolute;right:14px;top:14px;background:rgba(12,14,18,.82);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.under{display:flex;gap:20px 40px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.under .dial{display:grid;gap:8px;flex:1 1 260px;max-width:420px}
+.under .dial b{font-size:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2a2f39}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2a2f39}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--blue);border:4px solid #fff;margin-top:-12px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff}
+.facts{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.facts dt{font-size:14px;color:var(--mute)}
+.facts dd{font-size:22px;font-weight:800;font-stretch:115%;white-space:nowrap}
+.under .btn{margin-left:auto}
+@media(max-width:760px){.spin{aspect-ratio:2/1;border-radius:16px}.spin img{object-fit:contain}.spin .hint{font-size:13px;padding:6px 12px;right:8px;top:8px}.under .btn{margin-left:0;width:100%}}
+
+/* V9: GALERİ */
+.v9band{background:linear-gradient(180deg,#0c0e12,#0f1a33 60%,#0c0e12)}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:none;width:min(84vw,1000px);margin:0;scroll-snap-align:center;border-radius:24px;overflow:hidden;aspect-ratio:8/3;background:#171a21}
+.reel img{width:100%;height:100%;object-fit:cover;object-position:calc(var(--c,70)*1%) 50%;display:block}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);font-size:22px;line-height:1;transition:background .15s}
+.arrows button:hover{background:var(--blue)}
+@media(max-width:760px){.reel figure{aspect-ratio:4/3;border-radius:16px}.reel img{object-position:min(100%,max(0%,calc((var(--c,70) - 25)*2%))) 50%}}
+
+/* ŞERİT */
+.tape{overflow:hidden;border-block:1px solid #1c2028;background:#0a0c0f;padding:14px 0}
+.tape div{display:flex;gap:48px;width:max-content;animation:tape 38s linear infinite;font-weight:800;font-stretch:125%;font-size:clamp(26px,4vw,44px);line-height:1;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.45);white-space:nowrap}
+.tape b{color:var(--blue);-webkit-text-stroke:0}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* TEST SÜRÜŞÜ BANDI */
+.drive{position:relative;overflow:hidden;min-height:min(70svh,560px);display:flex;align-items:flex-end;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.drive>img,.svc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drive>img{object-position:62% 60%}
+.drive::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,14,18,.92) 0,rgba(12,14,18,.35) 45%,rgba(12,14,18,0) 70%)}
+.drive .wrap{position:relative;z-index:1;width:100%;display:flex;gap:20px 40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.drive p{font-size:18px;color:#e3e7ee;margin-top:10px;max-width:44ch}
+@media(max-width:760px){.drive{display:block;min-height:0;padding:0 16px 36px}.drive>img{position:relative;inset:auto;display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:4/3;margin:0 -16px;object-position:80% 60%}.drive::after{display:none}.drive .wrap{margin-top:22px}.drive .btn{width:100%}.tile{min-height:150px}}
+.svc{position:relative;overflow:hidden}
+.svc>img{object-position:50% 70%;opacity:.38}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c0e12 0,rgba(12,14,18,.55) 40%,#0c0e12 100%)}
+.svc .wrap{position:relative;z-index:1}
+
+/* KREDİ */
+.fin{background:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:32px}
+.tile{text-align:left;border:0;border-radius:20px;padding:24px;min-height:190px;background:rgba(255,255,255,.12);color:#fff;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:background .2s,transform .2s,color .2s}
+.tile:hover,.tile:focus-visible{background:#fff;color:#0c0e12;transform:translateY(-4px)}
+.tile h3{font-size:24px}
+.tile p{opacity:.9}
+.tile span{margin-top:auto;font-weight:700;display:flex;align-items:center;gap:8px}
+.tile span::after{content:"";width:22px;height:2px;background:currentColor;transition:width .2s}
+.tile:hover span::after{width:44px}
+
+/* SERVİS YOLU */
+.route{position:relative;margin-top:72px}
+.road{position:absolute;left:0;right:0;top:0;height:46px;border-radius:999px;background:#1a1e26;box-shadow:inset 0 0 0 1px var(--line)}
+.road::after{content:"";position:absolute;left:24px;right:24px;top:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 22px,transparent 22px 40px)}
+.mini{position:absolute;top:-34px;left:12.5%;width:112px;translate:-50% 0;transition:left .7s cubic-bezier(.3,.8,.2,1);z-index:2}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stop{border:0;background:none;text-align:left;padding:76px 16px 8px 0;display:grid;gap:6px;align-content:start;position:relative}
+.stop::before{content:"";position:absolute;top:15px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:#0c0e12;box-shadow:0 0 0 3px var(--mute);transition:box-shadow .2s,background .2s}
+.stop.on::before{background:var(--blue);box-shadow:0 0 0 3px #fff}
+.stop b{font-size:21px;font-stretch:115%;font-weight:800;line-height:1.1}
+.stop span{color:var(--mute);transition:color .2s}.stop.on span{color:var(--ink)}
+@media(max-width:760px){.route{margin-top:28px;padding-left:44px}.road{right:auto;width:30px;height:100%;border-radius:15px}.road::after{left:14px;right:auto;top:14px;bottom:14px;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 14px,transparent 14px 26px)}.mini{display:none}.stops{grid-template-columns:1fr}.stop{padding:14px 0}.stop::before{left:-37px;top:20px}}
+
+/* FORM */
+.ask{background:#11141a}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:start}
+form{display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend,label.f{font-weight:700;font-size:15px;padding:0}
+legend{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px #3a404c;color:var(--soft);font-weight:600;transition:background .15s,color .15s}
+.chips input:checked+span{background:#fff;color:#0c0e12;box-shadow:none}
+.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+label.f{display:grid;gap:8px}
+input[type=text],input[type=tel],textarea{font:16px Archivo,sans-serif;width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:1px solid #3a404c;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+#ok{display:none;padding:16px;border-radius:14px;background:#16233f}
+.pick{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#171a21}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.pick img.on{opacity:1}
+.pick p{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(0deg,rgba(12,14,18,.92),rgba(12,14,18,0));font-size:20px;font-weight:800;font-stretch:112%;line-height:1.2}
+.pick em{font-style:normal;color:#8fb6ff}
+.reach{display:grid;gap:24px}
+.reach dl{display:grid;grid-template-columns:max-content 1fr;column-gap:24px}
+.reach dt{color:var(--mute);padding:11px 0;border-bottom:1px solid #1c2028}
+.reach dd{padding:11px 0;border-bottom:1px solid #1c2028;font-style:italic;color:var(--soft)}
+footer{padding:28px max(5vw,16px) 104px;color:var(--mute);font-size:14px;border-top:1px solid #1c2028}
+footer .wrap{display:flex;gap:16px 32px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer div{display:flex;gap:12px;align-items:center}
+@media(min-width:761px){footer{padding-bottom:28px}}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0 0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,14,18,.96);border-top:1px solid #1c2028}}
+
+/* MODEL DETAYI */
+.detail{margin-top:clamp(40px,6vw,72px);display:grid;gap:clamp(28px,4vw,48px)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:22px 20px 22px 0}
+.nums div+div{padding-left:20px;border-left:1px solid var(--line)}
+.nums b{display:block;font-size:clamp(30px,4.6vw,60px);font-weight:800;font-stretch:120%;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.nums b small{font-size:.42em;font-weight:700;letter-spacing:0;color:#8fb6ff;margin-left:6px}
+.nums span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.sub{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.paint figure{margin:0;border-radius:20px;overflow:hidden;background:#e9ebec;position:relative}
+.paint img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover}
+.paint figcaption{position:absolute;left:14px;top:12px;background:rgba(12,14,18,.86);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sw button{width:48px;height:48px;border-radius:50%;border:0;background:none;padding:6px;position:relative}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+.ver .seg{display:inline-grid;grid-template-columns:1fr 1fr;background:#1c2028;border-radius:999px;padding:4px;margin-bottom:8px}
+.seg button{border:0;background:none;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;color:var(--soft);white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#0c0e12}
+.spec{display:grid;grid-template-columns:1fr auto;font-variant-numeric:tabular-nums}
+.spec dt{padding:10px 0;border-bottom:1px solid #1c2028;color:var(--mute)}
+.spec dd{padding:10px 0;border-bottom:1px solid #1c2028;font-weight:700;text-align:right;white-space:nowrap}
+.spec dd.v{color:#8fb6ff}
+.cabin{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}
+.cabin::-webkit-scrollbar{display:none}
+.cabin img{flex:none;height:clamp(220px,30vw,380px);aspect-ratio:3/2;object-fit:cover;border-radius:20px;scroll-snap-align:center;background:#171a21}
+.kit{display:grid;gap:10px}
+.kit details{background:var(--card);border-radius:18px}
+.v9band .kit details{background:rgba(255,255,255,.06)}
+.kit summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:64px;padding:0 22px;font-size:19px;font-weight:800;font-stretch:112%}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary small{font-weight:600;font-stretch:100%;font-size:14px;color:var(--mute)}
+.kit summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400;color:#8fb6ff;transition:transform .2s}
+.kit details[open] summary::after{transform:rotate(45deg)}
+.kit ul{list-style:none;padding:0 22px 22px;columns:3 240px;column-gap:32px;color:var(--soft);font-size:15px}
+.kit li{break-inside:avoid;padding:7px 0 7px 18px;position:relative;border-bottom:1px solid rgba(255,255,255,.06)}
+.kit li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:2px;background:var(--blue)}
+.fine{font-size:13px;color:var(--mute);max-width:90ch}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div{padding:16px 12px 16px 0}.nums div+div{padding-left:12px}.nums div:nth-child(3){padding-left:0;border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}.duo{grid-template-columns:1fr}.sw button{width:44px;height:44px}.cabin img{height:230px;border-radius:16px}.kit summary{font-size:17px;padding:0 16px}.kit summary small{display:none}.kit ul{padding:0 16px 16px}}
+/* SİZİ ARAYALIM */
+.call{background:#11141a;padding:clamp(32px,4vw,48px) max(5vw,16px)}
+.call form{grid-template-columns:minmax(200px,1.1fr) 1fr 1fr auto;align-items:end;gap:14px 16px}
+.call h2{font-size:clamp(26px,3vw,36px)}
+.call .lead2{color:var(--mute);margin-top:8px}
+.call .chk,.call #ok2{grid-column:1/-1}
+#ok2{display:none;padding:14px 16px;border-radius:14px;background:#16233f}
+@media(max-width:900px){.call form{grid-template-columns:1fr 1fr}.call form>div:first-child{grid-column:1/-1}.call .btn{grid-column:1/-1}}
+@media(max-width:520px){.call form{grid-template-columns:1fr}}
+.flogo{height:26px;width:auto;display:block;opacity:.95}
+
+/* V4: HAREKET VE ETKİLEŞİM */
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.ghost{position:absolute;right:max(3vw,10px);top:clamp(8px,2vw,28px);font-size:clamp(120px,26vw,380px);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.34);pointer-events:none;user-select:none;mix-blend-mode:overlay}
+.ghost.sw,.head h1.sw{animation:rise .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.shots{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:translate(var(--px,0),var(--py,0)) scale(1.03)}
+.thumbs button{position:relative;overflow:hidden}
+.thumbs button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--blue);transform-origin:0 50%;animation:fill 6.5s linear}
+@keyframes fill{from{transform:scaleX(0)}}
+.bpbtn{position:absolute;left:14px;top:14px;z-index:2;border:0;border-radius:999px;min-height:40px;padding:0 16px;background:rgba(12,14,18,.82);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.bpbtn::before{content:"";width:16px;height:8px;border:2px solid #8fb6ff;border-block:0}
+.bpbtn[aria-pressed=true]{background:var(--blue)}
+.bp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s}
+.spin.dim .bp{opacity:1}
+.bp path{stroke:#1d5fe0;stroke-width:2.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.spin.dim .bp path{animation:draw 1s .15s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bp g{opacity:0}.spin.dim .bp g{animation:pop .4s .9s forwards}
+@keyframes pop{to{opacity:1}}
+.bp rect{fill:#0c0e12}.bp text{fill:#fff;font:800 19px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}
+.paint figure{transition:box-shadow .6s;box-shadow:0 40px 110px -50px var(--glow,transparent)}
+.paint img{transition:opacity .25s}.paint img.out{opacity:0}
+.sw button{transition:transform .2s}.sw button:hover{transform:scale(1.14)}
+.cab{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:stretch}
+.hot{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#171a21}
+.hot>img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
+.dot i{width:30px;height:30px;border-radius:50%;background:#fff;color:#0c0e12;font:800 14px/30px Archivo,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2.2s infinite;transition:background .2s,color .2s,transform .2s}
+.dot.on i{background:var(--blue);color:#fff;transform:scale(1.2);animation:none;box-shadow:0 0 0 6px rgba(47,123,255,.35)}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hot figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(0deg,rgba(12,14,18,.94),rgba(12,14,18,0));font-size:clamp(17px,1.7vw,22px);font-weight:800;font-stretch:112%;line-height:1.2}
+.cabside{display:flex;flex-direction:column;gap:16px}
+.feat{list-style:none;padding:0;display:grid;gap:6px;counter-reset:f}
+.feat button{width:100%;text-align:left;border:0;border-radius:14px;background:rgba(255,255,255,.05);min-height:48px;padding:8px 14px;display:flex;gap:12px;align-items:center;color:var(--soft);font-weight:600;transition:background .2s,color .2s,transform .2s}
+.feat button::before{counter-increment:f;content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:#2a2f39;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.feat button.on{background:#fff;color:#0c0e12;transform:translateX(6px)}.feat button.on::before{background:var(--blue)}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:auto}
+.minis button,.reel figure{cursor:zoom-in}
+.minis button{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:#171a21}
+.minis img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.minis button:hover img{transform:scale(1.1)}
+dialog#lb{border:0;padding:0;background:rgba(6,7,9,.96);width:100vw;height:100dvh;max-width:none;max-height:none;color:#fff}
+dialog#lb::backdrop{background:#060709}
+#lb img{position:absolute;inset:64px 16px 72px;width:calc(100% - 32px);height:calc(100% - 136px);object-fit:contain}
+#lb p{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--soft)}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);font-size:22px;z-index:1}
+#lb button:hover{background:var(--blue)}
+#lbx{right:16px;top:8px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+.vs{background:#0a0c0f;border-block:1px solid #1c2028}
+.vshead{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;margin-top:28px}
+.vshead b{font-size:clamp(56px,11vw,150px);font-weight:800;font-stretch:125%;line-height:.85;letter-spacing:-.03em}
+.vshead b:first-child{color:var(--blue)}.vshead b:last-child{text-align:right;color:transparent;-webkit-text-stroke:2px #fff}
+.vshead span{color:var(--mute);font-weight:700;padding-bottom:10px}
+.need{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}
+.need>span{color:var(--mute);margin-right:6px}
+.need button{border:0;min-height:44px;padding:0 18px;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px #3a404c;color:var(--soft);font-weight:600}
+.need button[aria-pressed=true]{background:#fff;color:#0c0e12;box-shadow:none}
+#needsay{min-height:1.6em;margin-top:14px;font-size:18px;color:#e3e7ee}
+.tale{margin-top:18px;display:grid}
+.row{display:grid;grid-template-columns:1fr minmax(120px,190px) 1fr;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #1c2028;transition:opacity .3s}
+.tale.pick .row:not(.hi){opacity:.28}
+.row>span{text-align:center;color:var(--mute);font-size:15px;line-height:1.25}
+.side{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.side.l{flex-direction:row-reverse}
+.side b{font-size:clamp(16px,1.8vw,22px);font-weight:800;white-space:nowrap;min-width:5.2em}
+.side.l b{text-align:left}.side.r b{text-align:right}
+.side i{flex:1;height:14px;border-radius:7px;background:#1c2028;position:relative;overflow:hidden}
+.side i::after{content:"";position:absolute;inset:0;border-radius:7px;background:#fff;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.side.l i::after{transform-origin:100% 50%}.side.r i::after{transform-origin:0 50%}
+.tale.in .side i::after{transform:scaleX(var(--w))}
+.side.l i::after{background:var(--blue)}
+.vscta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.vscta a{justify-self:start}.vscta a:last-child{justify-self:end}
+.tile{position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.28),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::before{opacity:1}.tile:hover{background:rgba(255,255,255,.2)!important;color:#fff!important}
+@media(max-width:760px){.ghost{top:auto;bottom:calc(100% - 75vw + 20px);font-size:42vw;-webkit-text-stroke-width:1.5px}.cab{grid-template-columns:1fr}.hot figcaption{display:none}.hot{border-radius:16px}.hot>img{aspect-ratio:4/3}.bpbtn{left:8px;top:8px;min-height:36px;font-size:13px;padding:0 12px}.bp text{font-size:30px}.bp rect{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}.row{grid-template-columns:1fr 1fr;gap:6px 10px}.row>span{grid-column:1/-1;grid-row:1;text-align:left}.side{flex-direction:column!important;align-items:stretch;gap:6px}.side i{flex:none}.side.l b,.side.r b{text-align:left}.side.r i::after,.side.l i::after{transform-origin:0 50%}.vscta{grid-template-columns:1fr}.vscta a{justify-self:stretch!important}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* V5: V9 SAHNESİ, SERVİS PANELİ, ADIMLI FORM */
+.story{height:420vh;position:relative;background:#06070a}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--c,70)*1%) 50%;opacity:0;transition:opacity .9s;transform:scale(calc(1.02 + var(--z,0)*.1));will-change:transform}
+.pin>img.on{opacity:1}
+.pin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,7,10,.82) 0,rgba(6,7,10,.45) 30%,rgba(6,7,10,0) 58%),linear-gradient(0deg,rgba(6,7,10,.94) 0,rgba(6,7,10,.2) 48%,rgba(6,7,10,.3) 100%)}
+.caps{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(96px,12vh,140px)}
+.cap{position:absolute;left:0;bottom:0;max-width:760px;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fb6ff;margin-bottom:14px}
+.cap h2{font-size:clamp(40px,7.4vw,104px);font-stretch:122%}
+.cap p{margin-top:16px;font-size:clamp(17px,1.6vw,22px);color:#e3e7ee;max-width:38ch}
+.sprog{position:absolute;z-index:1;right:max(3vw,14px);top:50%;translate:0 -50%;display:grid;gap:10px}
+.sprog i{width:4px;height:44px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.sprog i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:50% 0;transform:scaleY(var(--f,0))}
+.shint{position:absolute;z-index:1;left:0;right:0;bottom:28px;text-align:center;font-size:14px;color:var(--soft);transition:opacity .4s}
+.shint::after{content:"";display:block;width:2px;height:22px;margin:8px auto 0;background:#fff;animation:nudge 1.6s infinite}
+@keyframes nudge{50%{transform:translateY(8px);opacity:.3}}
+.svcinfo{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(18px,2.5vw,30px);border-radius:22px;background:rgba(23,26,33,.78);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line);min-height:128px}
+.svcinfo b{font-size:clamp(34px,5vw,64px);font-weight:800;font-stretch:122%;line-height:1;color:#8fb6ff;white-space:nowrap}
+.svcinfo p{font-size:18px;color:#e3e7ee;max-width:60ch}
+.svcinfo.sw b,.svcinfo.sw p{animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.prog button{border:0;background:none;text-align:left;padding:12px 0 4px;border-top:3px solid #2a2f39;color:var(--mute);font-weight:700;transition:border-color .3s,color .3s}
+.prog button.done{border-color:#fff;color:#fff}.prog button.on{border-color:var(--blue);color:#fff}
+.step{display:none}.step.on{display:grid;gap:20px;animation:stepin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepin{from{opacity:0;transform:translateX(28px)}}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcards label{position:relative;border-radius:18px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:inset 0 0 0 1px var(--line)}
+.mcards label:hover{transform:translateY(-3px)}
+.mcards input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mcards img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9ebec}
+.mcards span{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800;font-stretch:112%;font-size:18px}
+.mcards span::after{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #5b6475;flex:none}
+.mcards label:has(input:checked){box-shadow:0 0 0 3px var(--blue)}
+.mcards label:has(input:checked) span::after{background:var(--blue);box-shadow:inset 0 0 0 5px #fff}
+.mcards label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.mcards .wide{grid-column:1/-1}
+.navs{display:flex;gap:10px;flex-wrap:wrap}
+.btn.ghostb{background:none;color:var(--soft);padding:0 14px}
+@media(max-width:760px){.cap h2{font-size:clamp(36px,11vw,56px)}.pin>img{height:60%;object-position:min(100%,max(0%,calc((var(--c,70) - 15.5)*1.45%))) 50%}.pin::after{background:linear-gradient(0deg,#06070a 0,#06070a 40%,rgba(6,7,10,0) 56%,rgba(6,7,10,.3) 100%)}.caps{bottom:150px}.sprog i{height:30px}.svcinfo{grid-template-columns:1fr;gap:10px}.mcards span{font-size:16px;padding:12px}}
+
+/* V6: CİLA */
+.head>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.head>:nth-child(2){animation-delay:.12s}.head>:nth-child(3){animation-delay:.24s}.head>:nth-child(4){animation-delay:.36s}
+.deck{animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.links a.act{color:#fff}.links a.act::after,.links a:hover::after{transform:scaleX(1)}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.kick b{color:#8fb6ff;font-variant-numeric:tabular-nums}
+.kick::after{content:"";width:48px;height:1px;background:currentColor;opacity:.5}
+.fin .kick{color:rgba(255,255,255,.8)}.fin .kick b{color:#fff}
+.curs{position:fixed;left:0;top:0;z-index:70;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;pointer-events:none;transform:translate(var(--x,0),var(--y,0)) scale(0);transition:transform .25s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.curs.on{transform:translate(var(--x,0),var(--y,0)) scale(1)}
+.curs.dn{transform:translate(var(--x,0),var(--y,0)) scale(.7)}
+.cap{max-width:560px}.cap h2{font-size:clamp(38px,5.8vw,84px);text-shadow:0 2px 30px rgba(6,7,10,.6)}
+footer{padding-top:0!important;overflow:hidden}
+footer .bigmark{display:block;font-size:clamp(44px,15vw,240px);font-weight:800;font-stretch:125%;line-height:.82;letter-spacing:-.03em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(47,123,255,.5),rgba(47,123,255,0) 85%);-webkit-background-clip:text;background-clip:text;padding:clamp(28px,5vw,64px) 0 clamp(18px,3vw,36px);user-select:none}
+footer .fl{display:flex;gap:8px 22px;flex-wrap:wrap}
+footer .fl a{text-decoration:none;color:var(--soft)}footer .fl a:hover{color:#fff}
+footer .wrap{border-top:1px solid #1c2028;padding-top:22px}
+footer .wrap>span{max-width:60ch}
+</style>
+</head>
+<body>
+
+<div id="bar" aria-hidden="true"></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><span><b>MERSER</b><small>Foton Yetkili Satış ve Yetkili Servis</small></span></a>
+    <img class="flogo" src="img/foton-logo.png" alt="Foton">
+    <nav class="links" aria-label="Ana menü"><a href="#modeller">Modeller</a><a href="#finans">Kredi ve takas</a><a href="#servis">Servis</a><a href="#iletisim">İletişim</a></nav>
+    <a class="btn pri" href="#teklif">Teklif al</a>
+  </div>
+</header>
+
+<main>
+<section class="stage" id="top">
+  <div class="shots" aria-hidden="true"><img id="shA" alt=""><img id="shB" alt=""></div>
+  <div class="ghost" id="ghost" aria-hidden="true">G7</div>
+  <div class="wrap head">
+    <h1 id="name" aria-live="polite">Tunland G7</h1>
+    <p>Sıfır Foton pick-up, Merser showroom'unda. Fiyat için arayın ya da teklif alın.</p>
+    <dl class="trio">
+      <div><dt>Motor</dt><dd>2.0 dizel</dd></div>
+      <div><dt>Çekiş</dt><dd>4x2 ve 4x4</dd></div>
+      <div><dt>Vites</dt><dd>Otomatik</dd></div>
+    </dl>
+    <div class="cta"><a class="btn pri" href="#teklif" id="cta" data-m="Tunland G7">Tunland G7 için teklif al</a><a class="btn sec" href="#teklif" data-t="Test sürüşü">Test sürüşü ayarla</a></div>
+  </div>
+  <div class="wrap deck">
+    <div class="tabs" role="tablist" aria-label="Model seçin">
+      <button role="tab" id="t-g7" data-k="g7" aria-selected="true">Tunland G7</button>
+      <button role="tab" id="t-v9" data-k="v9" aria-selected="false">Tunland V9</button>
+    </div>
+    <div class="thumbs" id="thumbs" aria-label="Sahne seçin"></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band" id="modeller">
+  <div class="wrap">
+    <h2>Tunland G7'yi her açıdan görün</h2>
+    <div class="spin" id="spin" role="img" aria-label="Tunland G7, altı açıdan stüdyo fotoğrafı">
+      <img src="img/g7-ang0.jpg" alt="" class="on"><img src="img/g7-ang1.jpg" alt=""><img src="img/g7-ang2.jpg" alt=""><img src="img/g7-ang3.jpg" alt=""><img src="img/g7-ang4.jpg" alt=""><img src="img/g7-ang5.jpg" alt="">
+      <span class="hint">Çevirmek için sürükleyin</span>
+      <button class="bpbtn" id="bpbtn" type="button" aria-pressed="false">Ölçüleri göster</button>
+      <svg class="bp" viewBox="0 0 1440 525" aria-hidden="true">
+        <path pathLength="1" d="M212 478V512M1328 478V512M212 503H1328"/><path pathLength="1" d="M385 20V44M1065 20V44M385 32H1065"/><path pathLength="1" d="M1372 62H1408M1372 470H1408M1392 62V470"/>
+        <g><rect x="700" y="486" width="140" height="34" rx="17"/><text x="770" y="503">5.340 mm</text><rect x="620" y="15" width="210" height="34" rx="17"/><text x="725" y="32">Aks 3.110 mm</text><rect x="1322" y="249" width="112" height="34" rx="17"/><text x="1378" y="266">1.880 mm</text></g>
+      </svg>
+    </div>
+    <div class="under">
+      <label class="dial"><b id="angname">Önden</b><input type="range" id="ang" min="0" max="5" step="1" value="0" aria-label="Görüş açısı"></label>
+      <dl class="facts"><div><dt>Motor</dt><dd>2.0 dizel</dd></div><div><dt>Çekiş</dt><dd>4x2 ve 4x4</dd></div><div><dt>Vites</dt><dd>Otomatik</dd></div><div><dt>Fiyat</dt><dd>Arayın</dd></div></dl>
+      <a class="btn pri" href="#teklif" data-m="Tunland G7">G7 için teklif al</a>
+    </div>
+    <div class="detail" data-k="g7"></div>
+  </div>
+</section>
+
+<section class="story" id="v9sahne" aria-label="Tunland V9 tanıtım sahnesi">
+  <div class="pin">
+    <img src="img/v9-a.jpg" alt="Tunland V9, dağ yolunda" style="--c:72" class="on"><img src="img/v9-d.jpg" alt="Tunland V9, Kapadokya'da" style="--c:84" loading="lazy"><img src="img/v9-j.jpg" alt="Tunland V9, kasası yüklü" style="--c:62" loading="lazy"><img src="img/v9-in0.jpg" alt="Tunland V9 iç mekân" style="--c:50" loading="lazy">
+    <div class="caps">
+      <div class="cap on"><small>Tunland V9 · 1 / 4</small><h2>Tunland V9, her yolda</h2><p>5.617 mm uzunluk, 3.355 mm aks mesafesi.</p></div>
+      <div class="cap"><small>Tunland V9 · 2 / 4</small><h2>Asfalt bittiğinde</h2><p>Ultra 4x4 versiyonda arka diferansiyel kilidi, yokuş kalkış ve yokuş iniş desteği.</p></div>
+      <div class="cap"><small>Tunland V9 · 3 / 4</small><h2>İş başında</h2><p>Ultra 4x2 versiyonda 790 kg taşıma kapasitesi, kabinde 220 V elektrik çıkışı.</p></div>
+      <div class="cap"><small>Tunland V9 · 4 / 4</small><h2>Kabinde</h2><p>14,6 inç ekran, ısıtmalı ve soğutmalı ön koltuklar, açılır cam tavan.</p></div>
+    </div>
+    <div class="sprog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="shint" id="shint" aria-hidden="true">Kaydırın</div>
+  </div>
+</section>
+
+<section class="band v9band" id="v9">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <h2>V9'u yakından görün</h2>
+      <div class="arrows"><button id="prev" aria-label="Önceki fotoğraf">←</button><button id="next" aria-label="Sonraki fotoğraf">→</button></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Tunland V9 fotoğrafları"></div>
+    <div class="under">
+      <dl class="facts"><div><dt>Motor</dt><dd>2.0 dizel</dd></div><div><dt>Çekiş</dt><dd>4x2 ve 4x4</dd></div><div><dt>Vites</dt><dd>Otomatik</dd></div><div><dt>Fiyat</dt><dd>Arayın</dd></div></dl>
+      <a class="btn pri" href="#teklif" data-m="Tunland V9">V9 için teklif al</a>
+    </div>
+    <div class="detail" data-k="v9"></div>
+  </div>
+</section>
+
+<section class="band vs" id="karsilastir">
+  <div class="wrap">
+    <h2>G7 mi, V9 mu?</h2>
+    <div class="vshead" aria-hidden="true"><b>G7</b><span>karşı karşıya</span><b>V9</b></div>
+    <div class="need" role="group" aria-label="Önceliğinizi seçin"><span>Önceliğiniz ne?</span><button aria-pressed="false" data-n="yuk">Yük ve römork</button><button aria-pressed="false" data-n="konfor">Kabin ve konfor</button><button aria-pressed="false" data-n="dar">Dar alanda kullanım</button></div>
+    <p id="needsay" aria-live="polite"></p>
+    <div class="tale" id="tale"></div>
+    <div class="vscta"><a class="btn pri" href="#teklif" data-m="Tunland G7">G7 için teklif al</a><a class="btn sec" href="#teklif" data-m="Tunland V9">V9 için teklif al</a></div>
+  </div>
+</section>
+
+<section class="drive">
+  <img src="img/duo.jpg" alt="İki Tunland V9, Kapadokya'da yan yana" loading="lazy">
+  <div class="wrap">
+    <div><h2>Direksiyona geçin</h2><p>İki modeli de showroom'da deneyin. Gün ve saati birlikte belirleyelim.</p></div>
+    <a class="btn pri" href="#teklif" data-t="Test sürüşü">Test sürüşü ayarla</a>
+  </div>
+</section>
+
+<section class="band fin" id="finans">
+  <div class="wrap">
+    <h2>Almanın altı yolu</h2>
+    <div class="tiles">
+      <a class="tile" href="#teklif" data-t="Kredi bilgisi"><h3>Ticari kredi</h3><p>Şirketinize uygun vade ve peşinat seçenekleri.</p><span>Kredi bilgisi iste</span></a>
+      <a class="tile" href="#teklif" data-t="Takas değerlendirme"><h3>Takas</h3><p>Ekspertiz sonrası aracınızın değeri yeni aracınıza sayılır.</p><span>Takas değerlendirmesi iste</span></a>
+      <a class="tile" href="#teklif" data-t="Kredi bilgisi"><h3>Leasing</h3><p>Finansal kiralama ile aracı şirketinize kazandırın.</p><span>Leasing bilgisi iste</span></a>
+      <a class="tile" href="#teklif" data-t="Fiyat teklifi"><h3>Kredi kartına taksit</h3><p>Geçerli kartları ve taksit koşullarını satış ekibimizden öğrenin.</p><span>Taksit seçeneklerini sor</span></a>
+      <a class="tile" href="#teklif" data-t="Filo teklifi"><h3>Filo satışı</h3><p>Birden fazla araç için özel teklif ve teslim planı.</p><span>Filo teklifi iste</span></a>
+      <a class="tile" href="#teklif" data-t="Fiyat teklifi"><h3>Kampanyalar</h3><p>Güncel distribütör kampanyalarını satış ekibimizden öğrenin.</p><span>Kampanyayı sor</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="arayalim">
+  <div class="wrap">
+    <form id="f2" novalidate>
+      <div><h2>Sizi arayalım</h2><p class="lead2">Numaranızı bırakın, satış ekibimiz dönsün.</p></div>
+      <label class="f">Ad soyad<input type="text" id="ad2" autocomplete="name"></label>
+      <label class="f">Telefon<input type="tel" id="tel2" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+      <button class="btn pri" type="submit">Beni arayın</button>
+      <label class="chk"><input type="checkbox" id="kvkk2"> <span>KVKK aydınlatma metnini okudum; aranmayı kabul ediyorum.</span></label>
+      <div id="ok2" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band svc" id="servis">
+  <img src="img/g7-b.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Teslimattan sonra yol devam eder</h2>
+    <p class="mute" style="margin-top:12px;font-size:18px">Foton yetkili servis, satışla aynı adreste.</p>
+    <div class="route">
+      <div class="road"></div>
+      <svg class="mini" id="mini" viewBox="50 60 900 320" aria-hidden="true"></svg>
+      <div class="stops">
+        <button class="stop on"><b>Teslimat desteği</b><span>Ruhsat ve plaka işlemlerinde yardım</span></button>
+        <button class="stop"><b>Periyodik bakım</b><span>Randevu ile</span></button>
+        <button class="stop"><b>Garanti işlemleri</b><span>Foton yetkili servis güvencesiyle</span></button>
+        <button class="stop"><b>Orijinal parça</b><span>Distribütör üzerinden temin</span></button>
+      </div>
+    </div>
+    <div class="svcinfo" id="svcinfo" aria-live="polite"><b></b><p></p></div>
+    <a class="btn sec" href="#teklif" data-t="Servis randevusu" style="margin-top:32px">Servis randevusu al</a>
+  </div>
+</section>
+
+<section class="band ask" id="teklif">
+  <div class="wrap split">
+    <form id="f" novalidate>
+      <h2>Teklifinizi kuralım</h2>
+      <div class="prog" role="group" aria-label="Form adımları"><button type="button" class="on">1 · Model</button><button type="button">2 · Talep</button><button type="button">3 · İletişim</button></div>
+      <div class="step on">
+        <fieldset><legend>Hangi model?</legend><div class="mcards">
+          <label><input type="radio" name="model" value="Tunland G7" checked><img src="img/g7-ang1.jpg" alt=""><span>Tunland G7</span></label>
+          <label><input type="radio" name="model" value="Tunland V9"><img src="img/v9-c-kutup.jpg" alt="" loading="lazy"><span>Tunland V9</span></label>
+          <label class="wide"><input type="radio" name="model" value="Kararsızım"><span>Kararsızım, birlikte seçelim</span></label>
+        </div></fieldset>
+        <div class="navs"><button class="btn pri nx" type="button">Devam</button></div>
+      </div>
+      <div class="step">
+        <fieldset><legend>Ne istiyorsunuz?</legend><div class="chips">
+          <label><input type="radio" name="talep" value="Fiyat teklifi" checked><span>Fiyat teklifi</span></label>
+          <label><input type="radio" name="talep" value="Test sürüşü"><span>Test sürüşü</span></label>
+          <label><input type="radio" name="talep" value="Servis randevusu"><span>Servis randevusu</span></label>
+          <label><input type="radio" name="talep" value="Takas değerlendirme"><span>Takas</span></label>
+          <label><input type="radio" name="talep" value="Kredi bilgisi"><span>Kredi</span></label>
+          <label><input type="radio" name="talep" value="Filo teklifi"><span>Filo</span></label>
+        </div></fieldset>
+        <div class="navs"><button class="btn pri nx" type="button">Devam</button><button class="btn ghostb bk" type="button">Geri</button></div>
+      </div>
+      <div class="step">
+        <div class="two">
+          <label class="f">Ad soyad<input type="text" id="ad" autocomplete="name"></label>
+          <label class="f">Telefon<input type="tel" id="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+        </div>
+        <label class="f">Not (isteğe bağlı)<textarea id="not" rows="2"></textarea></label>
+        <label class="chk"><input type="checkbox" id="kvkk"> <span>KVKK aydınlatma metnini okudum; talebimle ilgili benimle iletişime geçilmesini kabul ediyorum.</span></label>
+        <div class="navs"><button class="btn pri" type="submit">Talebi gönder</button><button class="btn ghostb bk" type="button">Geri</button></div>
+      </div>
+      <div id="ok" role="status"></div>
+    </form>
+    <div class="reach" id="iletisim">
+      <div class="pick" aria-live="polite">
+        <img src="img/g7-ang1.jpg" alt="" data-for="Tunland G7" class="on"><img src="img/v9-k.jpg" alt="" data-for="Tunland V9" loading="lazy"><img src="img/duo.jpg" alt="" data-for="Kararsızım" loading="lazy" style="object-position:62% 60%">
+        <p id="sum"></p>
+      </div>
+      <h2>Showroom'a bekleriz</h2>
+      <dl>
+        <dt>Adres</dt><dd>Showroom adresi</dd>
+        <dt>Satış</dt><dd>Satış hattı</dd>
+        <dt>Servis</dt><dd>Servis hattı</dd>
+        <dt>WhatsApp</dt><dd>WhatsApp numarası</dd>
+        <dt>Saatler</dt><dd>Çalışma saatleri</dd>
+      </dl>
+      <div class="slot" style="height:140px;border-radius:16px;font-size:14px">Harita ve yol tarifi</div>
+      <p class="mute" style="font-size:14px">İtalik satırlar, bilgileriniz gelince doldurulacak.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="curs" id="curs" aria-hidden="true">Sürükle</div>
+<dialog id="lb" aria-label="Fotoğraf"><button id="lbx" aria-label="Kapat">✕</button><button id="lbp" aria-label="Önceki">←</button><button id="lbn" aria-label="Sonraki">→</button><img alt=""><p></p></dialog>
+
+<footer>
+  <div class="bigmark" aria-hidden="true">MERSER</div>
+  <div class="wrap">
+    <nav class="fl" aria-label="Alt menü"><a href="#modeller">Tunland G7</a><a href="#v9sahne">Tunland V9</a><a href="#karsilastir">Karşılaştır</a><a href="#finans">Kredi ve takas</a><a href="#servis">Servis</a><a href="#teklif">Teklif al</a></nav>
+    <span>© Merser · Foton Yetkili Satış ve Yetkili Servis. Araç görselleri Otokar'a aittir; Foton ve Tunland, ilgili hak sahiplerinin markalarıdır.</span>
+    <div>Türkiye distribütörü <img class="olog" src="img/otokar-logo.svg" alt="Otokar"></div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Hızlı iletişim"><a class="btn sec" href="#iletisim">Ara</a><a class="btn pri" href="#iletisim">WhatsApp</a></nav>
+
+<script>
+{
+  const M={
+    g7:{name:'Tunland G7',shots:[['g7-a',78],['g7-b',58],['g7-c',72]]},
+    v9:{name:'Tunland V9',shots:[['v9-a',72],['v9-b',70],['v9-c',80],['v9-d',84],['v9-e',62]]}
+  };
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $=id=>document.getElementById(id);
+  const stage=$('top'),layers=[$('shA'),$('shB')];
+  let cur=location.hash==='#v9'?'v9':'g7',top=0;
+  const show=(k,i)=>{const [f,c]=M[k].shots[i],el=layers[top^=1];
+    el.style.setProperty('--c',c);el.src='img/'+f+'.jpg';
+    const on=()=>{el.classList.add('on');layers[top^1].classList.remove('on')};
+    el.complete?on():el.onload=on;
+    $('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+  let shot=0,auto=null;
+  const play=()=>{clearInterval(auto);if(!calm)auto=setInterval(()=>{shot=(shot+1)%M[cur].shots.length;show(cur,shot)},6500)};
+  const setModel=k=>{cur=k;shot=0;const m=M[k];$('name').textContent=m.name;$('ghost').textContent=k.toUpperCase();[$('name'),$('ghost')].forEach(e=>{e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')});$('cta').textContent=m.name+' için teklif al';$('cta').dataset.m=m.name;
+    document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+    $('thumbs').innerHTML='<span>Sahne</span>'+m.shots.map((x,i)=>`<button style="background-image:url(img/${x[0]}-t.jpg)" aria-label="${m.name} fotoğraf ${i+1}" aria-pressed="false"></button>`).join('');
+    $('thumbs').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{shot=i;show(k,i);play()}));
+    show(k,0);play()};
+  setModel(cur);
+  document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>t.dataset.k!==cur&&setModel(t.dataset.k)));
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')setModel(cur==='g7'?'v9':'g7')});
+
+  const names=['Önden','Ön sol çapraz','Sol yandan','Arkadan','Sağ yandan','Ön sağ çapraz'];
+  const spin=$('spin'),frames=[...spin.querySelectorAll('img')],ang=$('ang');
+  const turn=i=>{i=(i%6+6)%6;if(i!==2){spin.classList.remove('dim');$('bpbtn').setAttribute('aria-pressed',false)}frames.forEach((f,j)=>f.classList.toggle('on',j===i));ang.value=i;$('angname').textContent=names[i]};
+  ang.addEventListener('input',()=>turn(+ang.value));
+  let sx=null,si=0;
+  spin.addEventListener('pointerdown',e=>{if(e.target.closest('.bpbtn'))return;sx=e.clientX;si=+ang.value;spin.setPointerCapture(e.pointerId);spin.querySelector('.hint').style.display='none'});
+  spin.addEventListener('pointermove',e=>{if(sx!==null)turn(si+Math.round((e.clientX-sx)/Math.max(50,spin.clientWidth/9)))});
+  ['pointerup','pointercancel'].forEach(ev=>spin.addEventListener(ev,()=>{sx=null}));
+  let spun=false;
+  if(!calm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!spun){spun=true;io.disconnect();let n=0;const t=setInterval(()=>{if(sx!==null||++n>6)return clearInterval(t);turn(n)},260)}},{threshold:.6});io.observe(spin)}
+
+  const reel=$('reel'),V=[['v9-a',72,'Tunland V9, dağ yolunda'],['v9-b',70,'Tunland V9, şehir çıkışında'],['v9-i',50,'Tunland V9 iç mekân'],['v9-c',80,'Tunland V9, kırsalda'],['v9-d',84,'Tunland V9, Kapadokya\'da'],['v9-j',62,'Tunland V9, kasası yüklü'],['v9-e',62,'Tunland V9, römork çekerken'],['v9-h',66,'Tunland V9, şehir içinde'],['v9-f',78,'Tunland V9, orman yolunda'],['v9-g',72,'Tunland V9, sonbahar yolunda']];
+  reel.innerHTML=V.map(v=>`<figure><img src="img/${v[0]}.jpg" alt="${v[2]}" loading="lazy" style="--c:${v[1]}"></figure>`).join('');
+  const step=d=>reel.scrollBy({left:d*(reel.querySelector('figure').clientWidth+14),behavior:calm?'auto':'smooth'});
+  $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+  const wheel=(cx,n)=>`<g transform="translate(${cx} 296)"><circle r="66" fill="#090a0d"/><circle r="45" fill="#c9cfda"/><circle r="11" fill="#15181e"/></g>`;
+  $('mini').innerHTML=`<path d="M66 186Q66 170 80 170L430 168L458 100Q462 88 478 88L628 86Q648 86 660 98L724 164L890 172Q926 176 932 204L936 280Q936 300 918 300H80Q66 300 66 286Z" fill="#2f7bff"/><path d="M476 104L550 102V160L456 162ZM562 102L626 101Q638 101 646 109L700 160H562Z" fill="#0f2247"/>${wheel(235)}${wheel(760)}`;
+  const words=['Tunland G7','2.0 dizel','4x2','4x4','Otomatik','Tunland V9','Yetkili satış','Yetkili servis'];
+  $('tape').innerHTML=[0,1].map(()=>words.map((w,i)=>i%3?`<span>${w}</span>`:`<b>${w}</b>`).join('')).join('');
+
+  const stops=[...document.querySelectorAll('.stop')];
+  const SI=[['Teslim','Ruhsat, plaka ve teslim öncesi hazırlık adımlarında yanınızdayız.'],['15.000 km','Tunland G7\'de periyodik bakım aralığı 15.000 km. Randevunuzu formdan ya da telefonla alın.'],['5 yıl','İki modelde de 5 yıl veya 100.000 km garanti. Tunland G7\'de ayrıca 8 yıl paslanmazlık garantisi.'],['7x24','Parçalar distribütör Otokar üzerinden temin edilir. Otokar\'ın 7x24 müşteri hattı yol yardımı için de hizmet verir.']];
+  const sinf=$('svcinfo');let scur=-1,sauto=null;
+  const go=i=>{if(i===scur)return;scur=i;stops.forEach((s,j)=>s.classList.toggle('on',j===i));$('mini').style.left=(12.5+i*25)+'%';sinf.firstElementChild.textContent=SI[i][0];sinf.lastElementChild.textContent=SI[i][1];sinf.classList.remove('sw');void sinf.offsetWidth;sinf.classList.add('sw')};go(0);
+  stops.forEach((s,i)=>['pointerenter','focus','click'].forEach(ev=>s.addEventListener(ev,()=>{clearInterval(sauto);sauto=0;go(i)})));
+  if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{if(sauto===0)return;clearInterval(sauto);if(es[0].isIntersecting)sauto=setInterval(()=>go((scur+1)%4),3800)},{threshold:.4}).observe(sinf);
+
+  const D={
+   g7:{ver:['Flagship 4x4','Flagship 4x2'],r:'744/316',
+    nums:[['159','BG','Azami güç'],['410','Nm','Azami tork'],['3.000','kg','Frenli römork (4x4)'],['5','yıl','veya 100.000 km garanti']],
+    col:[['karbon','Karbon Siyah','#323135'],['kutup','Kutup Beyazı','#f1f2f2'],['gumus','Gümüş Gri (Metalik)','#b9bbbd'],['firtina','Fırtına Gri (Metalik)','#6d7a86'],['kehribar','Kehribar Sarısı','#c88527'],['alev','Alev Kırmızısı (Metalik)','#ca2227'],['safir','Safir Mavi (Metalik)','#3e87b6']],
+    spec:[['Çekiş','4x4','4x2'],['Boş ağırlık','2.175 kg','2.085 kg'],['Taşıma kapasitesi','880 kg','980 kg'],['Frenli römork','3.000 kg','2.950 kg'],['Motor','Aucan 2.0 L dizel, 1.968 cc'],['Şanzıman','8 ileri otomatik'],['Uzunluk / genişlik / yükseklik','5.340 / 1.960 / 1.880 mm'],['Aks mesafesi','3.110 mm'],['Kasa taban uzunluğu','1.580 mm'],['Yakıt deposu','76 L'],['Lastik','265/60 R18']],
+    hot:['g7-in1',[[80,31,'12,3 inç HD dokunmatik ekran'],[37,51,'Vites kulakçıklı, müzik kontrollü direksiyon'],[82,58,'İklim kontrollü dijital klima'],[87,86,'8 ileri otomatik şanzıman'],[19,86,'Tek dokunuşla açılıp kapanan sürücü camı']]],
+    cabin:[['g7-in0','ön konsol ve cam tavan'],['g7-in1','direksiyon ve ekranlar'],['g7-in2','ön koltuklar'],['g7-in3','vites konsolu'],['g7-in4','orta konsol, üstten'],['g7-in5','arka havalandırma']],
+    kit:[['Güvenlik ve teknoloji',['ABS','ESP','Autohold','Kör nokta algılama sistemi (BSD)','Fren asistanı (BA)','Elektronik fren sistemi (EBD)','Araç dinamik kontrol sistemi (VDC)','Çekiş kontrol sistemi (TCS)','Hidrolik yardımcı fren sistemi (HBA)','Yokuş kalkış kontrolü (HHC)','Yokuş yardım sistemi (HDC)','Hidrolik vakum destek sistemi (HBB)','Acil durum fren lambası (BLF)','Lastik basınç izleme sistemi','Immobilizer','Follow Me Home (30, 60, 90 sn)','Gelişmiş 4WD sistemi (4x4)','Arka diferansiyel kilidi (4x4)','Akıllı hız sınırlandırıcı','Sürücü ve yolcu hava yastıkları (2 adet)','Yan hava yastıkları (2 adet)','Perde hava yastıkları (2 adet)','Hız sabitleme sistemi','Anahtarsız giriş ve çalıştırma','Uzaktan kumandalı merkezi kilit','"Aracımı Bul" alarm sistemi','Görüntü kaydedici','Şerit takip sistemi','Ön çarpışma uyarı sistemi (FCW)','Isofix bağlantı noktaları','Gelişmiş acil frenleme sistemi (AEBS)','Şerit terk uyarı sistemi (LDWS)','Alkol kilidi hazırlığı','Sürücü yorgunluk algılayıcı (DAW)','Yaya ve bisikletli çarpışma uyarısı (PCW)','Akıllı hız destek sistemi (ISA)']],
+     ['İç donanım',['İklim kontrollü dijital klima','Hava temizleme fonksiyonu','Isıtmalı ön koltuklar','Yağmur sensörlü cam silecekleri','Manuel kararan iç dikiz aynası','Deri kaplı vites topuzu','Deri kaplı direksiyon simidi','Elektronik park freni (EPB)','Tek dokunuşla açılıp kapanan sürücü camı','Ön cama entegre anten','Arka cam buz çözücü','7 renk LED ambiyans aydınlatma','Vites kulakçıklı direksiyon','Direksiyondan müzik sistemi kontrolü','6 hoparlör','12,3 inç HD dokunmatik ekran','Bluetooth','360 derece kamera ve zemin karşılama ışığı','6 yöne ayarlanabilen elektrikli sürücü koltuğu','4 yöne ayarlanabilen manuel yolcu koltuğu','Paspas seti','Ön ve arka park sensörü','Soğutuculu torpido gözü','Kapılarda ve ön koltuk arkasında cep bölmeleri']],
+     ['Dış donanım',['Isıtmalı, LED sinyalli, otomatik katlanır koyu gri aynalar','Koyu gri ön ızgara ve kapı kolları','Koyu gri bagaj kapağı dekoratif paneli','Yan basamaklar','18 inç alüminyum jantlar','Halojen ön farlar','Halojen arka stop lambaları','Krom çerçeveli ön sis farları','Gündüz LED aydınlatma','Otomatik yanan farlar','Yedek lastik','Opsiyon: elektrikli açılır tavan','Opsiyon: tavan rayı (yalnızca açılır tavanla)']]]},
+   v9:{ver:['Ultra 4x4','Ultra 4x2'],r:'765/460',
+    nums:[['159','PS','Azami güç'],['8','ileri','Otomatik şanzıman'],['14,6','inç','Dokunmatik multimedya ekranı'],['5','yıl','veya 100.000 km garanti']],
+    col:[['gumus','Gümüş Gri','#c4c6c8'],['fantom','Fantom Siyahı','#141414'],['titanyum','Titanyum Grisi','#686b77'],['kutup','Kutup Beyazı','#f4f4f4'],['safir','Safir Mavi','#4371b7'],['ates','Ateş Kırmızısı','#d92f3d'],['petrol','Petrol Yeşili','#376b87'],['simsek','Şimşek Moru','#594658']],
+    spec:[['Çekiş','4x4','4x2'],['Boş ağırlık','2.390 kg','2.265 kg'],['Taşıma kapasitesi','665 kg','790 kg'],['Arka diferansiyel kilidi','Var','Yok'],['Motor','Aucan 2.0 L dizel, 1.968 cc'],['Şanzıman','8 ileri otomatik'],['Uzunluk / genişlik / yükseklik','5.617 / 2.090 / 1.955 mm'],['Aks mesafesi','3.355 mm'],['Kasa uzunluğu (kapak dahil)','1.777 mm'],['Yakıt deposu','76 L'],['Lastik','265/70 R18']],
+    hot:['v9-in0',[[50,40,'14,6 inç dokunmatik multimedya ekran'],[36,38,'12,3 inç dijital gösterge ekranı'],[29,48,'Vites kulakçıklı çok fonksiyonlu direksiyon'],[50,19,'Otomatik kararan iç dikiz aynası'],[46,56,'8 ileri otomatik şanzıman'],[27,80,'Isıtmalı, soğutmalı, 10 yöne ayarlı hafızalı sürücü koltuğu']]],
+    cabin:[['v9-in0','ön konsol'],['v9-in1','ön koltuklar'],['v9-i','sürücü tarafı'],['v9-in2','cam tavan, üstten']],
+    kit:[['Güvenlik ve teknoloji',['ABS ve ESP','Autohold','Kör nokta algılama sistemi (BSD)','Fren asistanı (BA)','Elektronik fren sistemi (EBD)','Elektronik park freni (EPB)','Araç dinamik kontrol sistemi (VDC)','Çekiş kontrol sistemi (TCS)','Hidrolik yardımcı fren sistemi (HBA)','Yokuş kalkış kontrolü (HHC)','Yokuş yardım sistemi (HDC)','Hidrolik vakum destek sistemi (HBB)','Acil durum fren lambası (BLF)','Kapı açma uyarısı (DOW)','Lastik basınç izleme sistemi','Immobilizer','Follow Me Home','Arka diferansiyel kilidi (4x4)','6 hava yastığı: sürücü, yolcu, yan ve perde','Adaptif hız sabitleme sistemi (ACC)','Akıllı hız sabitleyici asistanı (ICA)','Anahtarsız giriş','Uzaktan kumandalı merkezi kilit','"Aracımı Bul" alarm sistemi','Şerit takip asistanı (LKA)','Şerit ortalama asistanı (LCC)','Şerit terk uyarı sistemi (LDW)','Ön çarpışma uyarı sistemi (FCW)','Sürücü yorgunluk algılama sistemi','Isofix bağlantı noktaları','Otomatik acil fren sistemi (AEB)','Yaya çarpışma uyarısı (PCW)','Trafik yoğunluğu asistanı (TJA)']],
+     ['İç donanım',['İklim kontrollü dijital klima','Hava temizleme fonksiyonu','Suni deri kaplama koltuklar','Isıtmalı ve soğutmalı ön koltuklar','Yağmur sensörü','Otomatik kararan iç dikiz aynası','Deri kaplı vites topuzu','Deri kaplı direksiyon simidi','Tek dokunuşla açılıp kapanan sürücü camı','Ön cama entegre anten','LED ambiyans aydınlatma','Vites kulakçıklı çok fonksiyonlu direksiyon','12,3 inç dijital gösterge ekranı','14,6 inç dokunmatik multimedya ekran','6 hoparlör','Bluetooth','Android ve Apple CarPlay telefon bağlantısı','360 derece kamera ve zemin karşılama ışığı','10 yöne ayarlanabilen elektrikli, hafızalı sürücü koltuğu','4 yöne ayarlanabilen elektrikli yolcu koltuğu','Ön ve arka gergili emniyet kemerleri','Arka koltuk arkası alet depolama alanı','Ön ve arka park sensörü','4 USB bağlantı noktası','Soğutuculu torpido gözü','220 V elektrik çıkışı','Sesli komut sistemi']],
+     ['Dış donanım',['Isıtmalı, elektrikli katlanan yan aynalar','Metal yan basamaklar','18 inç alüminyum jantlar','LED ön farlar','LED arka stop lambaları','Halojen ön sis farları','Gündüz LED aydınlatma','Otomatik yanan farlar','Elektrikli açılır cam tavan','Tavan rayı']]]}
+  };
+  document.querySelectorAll('.detail').forEach(el=>{const k=el.dataset.k,d=D[k],n=M[k].name;
+    el.innerHTML=`<div class="nums">${d.nums.map(x=>`<div><b><span class="cnt" data-v="${x[0]}" style="display:inline;margin:0;color:inherit;font-size:inherit">${x[0]}</span><small>${x[1]}</small></b><span>${x[2]}</span></div>`).join('')}</div>
+    <div class="duo"><div class="paint"><p class="sub">Renk seçin</p><figure style="--r:${d.r}"><img src="img/${k}-c-${d.col[0][0]}.jpg" alt="${n}, ${d.col[0][1]}" loading="lazy"><figcaption>${d.col[0][1]}</figcaption></figure>
+      <div class="sw">${d.col.map((c,i)=>`<button aria-pressed="${!i}" aria-label="${c[1]}" title="${c[1]}"><i style="--c:${c[2]}"></i></button>`).join('')}</div></div>
+     <div class="ver"><p class="sub">Versiyon</p><div class="seg">${d.ver.map((v,i)=>`<button aria-pressed="${!i}">${v}</button>`).join('')}</div>
+      <dl class="spec">${d.spec.map(r=>`<dt>${r[0]}</dt>`+(r.length>2?`<dd class="v" data-a="${r[1]}" data-b="${r[2]}">${r[1]}</dd>`:`<dd>${r[1]}</dd>`)).join('')}</dl></div></div>
+    <div><p class="sub">İç mekân · noktalara dokunun</p><div class="cab"><figure class="hot"><img src="img/${d.hot[0]}.jpg" alt="${n} iç mekân" loading="lazy">${d.hot[1].map((h,i)=>`<button class="dot" style="left:${h[0]}%;top:${h[1]}%" aria-label="${h[2]}"><i>${i+1}</i></button>`).join('')}<figcaption aria-live="polite"></figcaption></figure>
+      <div class="cabside"><ol class="feat">${d.hot[1].map(h=>`<li><button type="button">${h[2]}</button></li>`).join('')}</ol>
+      <div class="minis">${d.cabin.map((c,i)=>`<button type="button" aria-label="${n} iç mekân, ${c[1]}: büyüt"><img src="img/${c[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div></div></div></div>
+    <div class="kit"><p class="sub" style="margin-bottom:4px">Donanım</p>${d.kit.map(g=>`<details><summary>${g[0]} <small>${g[1].length} özellik</small></summary><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}
+    <p class="fine">Veriler Otokar'ın güncel ${n} broşüründen alınmıştır. Otokar, araç özelliklerini ve ekipmanlarını önceden haber vermeden değiştirme hakkını saklı tutar.</p></div>`;
+    const img=el.querySelector('.paint img'),cap=el.querySelector('figcaption'),sw=[...el.querySelectorAll('.sw button')];
+    const fig=el.querySelector('.paint figure');fig.style.setProperty('--glow',d.col[0][2]);
+    sw.forEach((b,i)=>b.addEventListener('click',()=>{const c=d.col[i];img.classList.add('out');const nx=new Image();nx.onload=()=>{img.src=nx.src;img.classList.remove('out')};nx.src=`img/${k}-c-${c[0]}.jpg`;fig.style.setProperty('--glow',c[2]);img.alt=n+', '+c[1];cap.textContent=c[1];sw.forEach((x,j)=>x.setAttribute('aria-pressed',j===i))}));
+    const sg=[...el.querySelectorAll('.seg button')];
+    sg.forEach((b,i)=>b.addEventListener('click',()=>{sg.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));el.querySelectorAll('dd.v').forEach(x=>x.textContent=i?x.dataset.b:x.dataset.a)}));
+
+    const dots=[...el.querySelectorAll('.dot')],fb=[...el.querySelectorAll('.feat button')],hc=el.querySelector('.hot figcaption');
+    const hot=i=>{dots.forEach((x,j)=>x.classList.toggle('on',j===i));fb.forEach((x,j)=>x.classList.toggle('on',j===i));hc.textContent=d.hot[1][i][2]};
+    [dots,fb].forEach(a=>a.forEach((x,i)=>['pointerenter','focus','click'].forEach(ev=>x.addEventListener(ev,()=>hot(i)))));hot(0);
+    el.querySelectorAll('.minis button').forEach((b,i)=>b.addEventListener('click',()=>openLb(d.cabin.map(c=>['img/'+c[0]+'.jpg',n+' iç mekân, '+c[1]]),i)));
+  });
+  const lb=$('lb');let L=[],li=0;
+  const lshow=i=>{li=(i+L.length)%L.length;lb.querySelector('img').src=L[li][0];lb.querySelector('img').alt=L[li][1];lb.querySelector('p').textContent=L[li][1]+' · '+(li+1)+' / '+L.length};
+  function openLb(list,i){L=list;lshow(i);lb.showModal()}
+  $('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>lshow(li-1);$('lbn').onclick=()=>lshow(li+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lshow(li+1);if(e.key==='ArrowLeft')lshow(li-1)});
+  reel.querySelectorAll('figure').forEach((f,i)=>f.addEventListener('click',()=>openLb(V.map(v=>['img/'+v[0]+'.jpg',v[2]]),i)));
+  $('bpbtn').addEventListener('click',()=>{const on=!spin.classList.contains('dim');if(on)turn(2);spin.classList.toggle('dim',on);$('bpbtn').setAttribute('aria-pressed',on);spin.querySelector('.hint').style.display='none'});
+
+  if(location.hash==='#olcu'){spun=true;$('bpbtn').click()}
+  const T=[['Uzunluk',5340,5617,'mm','dar'],['Genişlik (ayna kapalı)',1960,2090,'mm','dar'],['Aks mesafesi',3110,3355,'mm','konfor'],['Yükseklik',1880,1955,'mm',''],['Taşıma kapasitesi (4x2)',980,790,'kg','yuk'],['Taşıma kapasitesi (4x4)',880,665,'kg','yuk'],['Boş ağırlık (4x4)',2175,2390,'kg',''],['Multimedya ekranı',12.3,14.6,'inç','konfor']];
+  const fmt=v=>v.toLocaleString('tr-TR');
+  $('tale').innerHTML=T.map(r=>{const m=Math.max(r[1],r[2]);return `<div class="row" data-n="${r[4]}"><div class="side l${r[1]>r[2]?' win':''}"><i style="--w:${r[1]/m}"></i><b>${fmt(r[1])} ${r[3]}</b></div><span>${r[0]}</span><div class="side r${r[2]>r[1]?' win':''}"><i style="--w:${r[2]/m}"></i><b>${fmt(r[2])} ${r[3]}</b></div></div>`}).join('');
+  const say={yuk:'Yükte G7 öne çıkıyor: 4x2 versiyonda 980 kg taşıma kapasitesi, 4x4 versiyonda 3.000 kg frenli römork.',konfor:'Kabinde V9 öne çıkıyor: daha uzun aks mesafesi, 14,6 inç ekran, ısıtmalı ve soğutmalı ön koltuklar.',dar:'Dar alanda G7 daha rahat: 277 mm daha kısa, 130 mm daha dar.'};
+  const nb=[...document.querySelectorAll('.need button')];
+  nb.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';nb.forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+    $('tale').classList.toggle('pick',on);$('needsay').textContent=on?say[b.dataset.n]:'';document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hi',on&&r.dataset.n===b.dataset.n))}));
+
+  const bar=$('bar'),shots=document.querySelector('.shots');
+  addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+  if(!calm&&matchMedia('(hover:hover)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();shots.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-22+'px');shots.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-12+'px')});
+    document.querySelectorAll('.tile').forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}))}
+  const count=el=>{const raw=el.dataset.v,end=parseFloat(raw.replace('.','').replace(',','.')),dec=raw.includes(',')?1:0,t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=(end*e).toLocaleString('tr-TR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(tick);else el.textContent=raw};requestAnimationFrame(tick)};
+  const rvs=[...document.querySelectorAll('.band h2,.spin,.under,.nums,.duo,.cab,.kit,.reel,.vshead,.tale,.tiles .tile,.route,.call form,.split>*,.drive .wrap')];
+  if('IntersectionObserver' in window){
+    rvs.forEach((e,i)=>{e.classList.add('rv');if(e.classList.contains('tile'))e.style.setProperty('--d',(i%6)*.07+'s')});
+    const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);x.target.classList.add('in');
+      x.target.querySelectorAll('.cnt').forEach(c=>calm||count(c))}),{threshold:.15});
+    rvs.forEach(e=>io2.observe(e));
+  }else $('tale').classList.add('in');
+  [['modeller','Tunland G7'],['v9','Tunland V9'],['karsilastir','Karşılaştırma'],['finans','Satın alma'],['servis','Servis'],['teklif','Teklif']].forEach(([id,t],i)=>{
+    const sec=$(id),host=sec.querySelector('form')||sec.querySelector('.wrap');host.insertAdjacentHTML('afterbegin',`<p class="kick"><b>0${i+1}</b>${t}</p>`)});
+  if('IntersectionObserver' in window){const la=[...document.querySelectorAll('.links a')];
+    const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)la.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.dataset.spy))}),{rootMargin:'-45% 0px -50% 0px'});
+    [['modeller','modeller'],['v9sahne','modeller'],['v9','modeller'],['karsilastir','modeller'],['finans','finans'],['arayalim','finans'],['servis','servis'],['teklif','iletisim']].forEach(([id,k])=>{const e=$(id);e.dataset.spy=k;spy.observe(e)})}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){const cu=$('curs');
+    addEventListener('pointermove',e=>{cu.style.setProperty('--x',e.clientX+'px');cu.style.setProperty('--y',e.clientY+'px');
+      const t=e.target.closest&&e.target.closest('.spin,.reel,.cabin');cu.classList.toggle('on',!!t&&!e.target.closest('button'));if(t)cu.textContent=t.classList.contains('spin')?'Çevir':'Sürükle'},{passive:true});
+    addEventListener('pointerdown',()=>cu.classList.add('dn'));addEventListener('pointerup',()=>cu.classList.remove('dn'))}
+  const f2=$('f2'),ok2=$('ok2');
+  f2.addEventListener('submit',e=>{e.preventDefault();ok2.style.display='block';const ad=$('ad2').value.trim();
+    if(!ad||!$('tel2').value.trim()||!$('kvkk2').checked){ok2.textContent='Lütfen ad ve telefon alanlarını doldurup KVKK onayını işaretleyin.';return}
+    ok2.textContent=`Teşekkürler ${ad}. Bu bir tasarım prototipi; yayındaki sitede numaranız satış ekibine iletilecek.`});
+
+  const f=$('f'),sum=$('sum'),ok=$('ok');
+  const pick=(n,v)=>{const r=[...f.elements[n]].find(x=>x.value===v);if(r)r.checked=true;tell()};
+  const tell=()=>{const m=f.elements.model.value;sum.innerHTML=(m==='Kararsızım'?'Model seçimi için görüşme':`<em>${m}</em>`)+` · ${f.elements.talep.value.toLocaleLowerCase('tr')} talebi`;
+    document.querySelectorAll('.pick img').forEach(i=>i.classList.toggle('on',i.dataset.for===m))};
+  f.addEventListener('change',tell);tell();
+  const steps=[...f.querySelectorAll('.step')],pbs=[...f.querySelectorAll('.prog button')];
+  const go2=i=>{steps.forEach((x,j)=>x.classList.toggle('on',j===i));pbs.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)})};
+  pbs.forEach((b,i)=>b.addEventListener('click',()=>go2(i)));
+  f.querySelectorAll('.nx').forEach(b=>b.addEventListener('click',()=>go2(steps.indexOf(b.closest('.step'))+1)));
+  f.querySelectorAll('.bk').forEach(b=>b.addEventListener('click',()=>go2(steps.indexOf(b.closest('.step'))-1)));
+  f.addEventListener('change',e=>{if(e.target.name==='model')setTimeout(()=>go2(1),320);if(e.target.name==='talep')setTimeout(()=>go2(2),320)});
+  const story=$('v9sahne'),simg=[...story.querySelectorAll('.pin>img')],caps=[...story.querySelectorAll('.cap')],sp=[...story.querySelectorAll('.sprog i')];
+  const onStory=()=>{const r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),x=Math.min(3.999,p*4),k=Math.floor(x);
+    simg.forEach((m,j)=>{m.classList.toggle('on',j===k);m.style.setProperty('--z',j===k?x-k:0)});caps.forEach((c,j)=>c.classList.toggle('on',j===k));
+    sp.forEach((b,j)=>b.style.setProperty('--f',j<k?1:j===k?x-k:0));$('shint').style.opacity=p>.05?0:1};
+  addEventListener('scroll',onStory,{passive:true});addEventListener('resize',onStory);onStory();
+  document.querySelectorAll('a[data-m],a[data-t]').forEach(a=>a.addEventListener('click',()=>{
+    if(a.dataset.m){pick('model',a.dataset.m);if(!a.dataset.t)pick('talep','Fiyat teklifi')}
+    if(a.dataset.t)pick('talep',a.dataset.t);go2(a.dataset.m?2:0)}));
+  f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';
+    const ad=$('ad').value.trim();
+    if(!ad||!$('tel').value.trim()||!$('kvkk').checked){ok.textContent='Lütfen ad ve telefon alanlarını doldurup KVKK onayını işaretleyin.';return}
+    ok.textContent=`Teşekkürler ${ad}. Bu bir tasarım prototipi; yayındaki sitede talebiniz satış ekibine iletilecek.`});
+}
+</script>
+</body>
+</html>
