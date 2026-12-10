@@ -141,10 +141,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .tile:hover span::after{width:44px}
 
 /* SERVİS YOLU */
-.route{position:relative;margin-top:72px}
+.route{position:relative;margin-top:96px}
 .road{position:absolute;left:0;right:0;top:0;height:46px;border-radius:999px;background:#1a1e26;box-shadow:inset 0 0 0 1px var(--line)}
 .road::after{content:"";position:absolute;left:24px;right:24px;top:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 22px,transparent 22px 40px)}
-.mini{position:absolute;top:-34px;left:12.5%;width:112px;translate:-50% 0;transition:left .7s cubic-bezier(.3,.8,.2,1);z-index:2}
+.mini{position:absolute;top:-60px;left:12.5%;width:190px;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));translate:-50% 0;transition:left .7s cubic-bezier(.3,.8,.2,1);z-index:2}
 .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .stop{border:0;background:none;text-align:left;padding:76px 16px 8px 0;display:grid;gap:6px;align-content:start;position:relative}
 .stop::before{content:"";position:absolute;top:15px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:#0c0e12;box-shadow:0 0 0 3px var(--mute);transition:box-shadow .2s,background .2s}
@@ -524,7 +524,7 @@ footer .wrap>span{max-width:60ch}
     <p class="mute" style="margin-top:12px;font-size:18px">Foton yetkili servis, satışla aynı adreste.</p>
     <div class="route">
       <div class="road"></div>
-      <svg class="mini" id="mini" viewBox="50 60 900 320" aria-hidden="true"></svg>
+      <img class="mini" id="mini" src="img/g7-mini.png" alt="" aria-hidden="true">
       <div class="stops">
         <button class="stop on"><b>Teslimat desteği</b><span>Ruhsat ve plaka işlemlerinde yardım</span></button>
         <button class="stop"><b>Periyodik bakım</b><span>Randevu ile</span></button>
@@ -647,8 +647,6 @@ footer .wrap>span{max-width:60ch}
   $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
   reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-  const wheel=(cx,n)=>`<g transform="translate(${cx} 296)"><circle r="66" fill="#090a0d"/><circle r="45" fill="#c9cfda"/><circle r="11" fill="#15181e"/></g>`;
-  $('mini').innerHTML=`<path d="M66 186Q66 170 80 170L430 168L458 100Q462 88 478 88L628 86Q648 86 660 98L724 164L890 172Q926 176 932 204L936 280Q936 300 918 300H80Q66 300 66 286Z" fill="#2f7bff"/><path d="M476 104L550 102V160L456 162ZM562 102L626 101Q638 101 646 109L700 160H562Z" fill="#0f2247"/>${wheel(235)}${wheel(760)}`;
   const words=['Tunland G7','2.0 dizel','4x2','4x4','Otomatik','Tunland V9','Yetkili satış','Yetkili servis'];
   $('tape').innerHTML=[0,1].map(()=>words.map((w,i)=>i%3?`<span>${w}</span>`:`<b>${w}</b>`).join('')).join('');
 
